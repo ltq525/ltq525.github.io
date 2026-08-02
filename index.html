@@ -1,64 +1,77 @@
-<a href="https://ltq525.github.io/site/">
-    
-    <!DOCTYPE html>
-    <html>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Quann 的计算机学习博客，记录算法、Linux、后端开发和工程实践。"
+    >
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="refresh" content="1; url=https://ltq525.github.io/site/">
+    <link rel="canonical" href="https://ltq525.github.io/site/">
+    <title>Quann 的计算机学习博客</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: "Microsoft YaHei", system-ui, sans-serif;
+      }
 
-    <head>
-        <title>点击进入博客</title>
-    </head>
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background: #f7f8fa;
+        color: #202124;
+      }
 
-    <body> <canvas id="canvas"></canvas>
-        <style type="text/css">
-            body {
-                height: 100vh;
-                width: 100%;
-                margin: 0;
-                padding: 0;
-                overflow: hidden;
-            }
-        </style>
-        <script type="text/javascript">
-            var canvas = document.getElementById('canvas');
-            var ctx = canvas.getContext('2d');
+      main {
+        width: min(42rem, calc(100% - 3rem));
+      }
 
+      h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.75rem, 5vw, 2.75rem);
+        line-height: 1.2;
+      }
 
-            canvas.height = window.innerHeight;
-            canvas.width = window.innerWidth;
+      p {
+        max-width: 38rem;
+        margin: 0 0 1.25rem;
+        color: #4b5563;
+        line-height: 1.8;
+      }
 
-            var texts = 'I LOVE U'.split(''); // 掉落字母
+      a {
+        color: #145dbf;
+        font-weight: 600;
+      }
 
-            var fontSize = 22;
-            var columns = canvas.width / fontSize;
-            // 用于计算输出文字时坐标，所以长度即为列数
-            var drops = [];
-            //初始值
-            for (var i = 0; i < columns; i++) {
-                drops[i] = 1;
-            }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #111418;
+          color: #f3f4f6;
+        }
 
-            function draw() {
-                // 让背景逐渐由透明到不透明
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-                ctx.fillRect(0, 0, canvas.width, canvas.height); // x坐标、y坐标、width宽、height高
-                // 文字颜色
-                ctx.fillStyle = '#f584b7';
-                ctx.font = fontSize + 'px arial';
-                // 逐行输出文字
-                for (var i = 0; i < drops.length; i++) {
-                    var text = texts[Math.floor(Math.random() * texts.length)];
-                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-                    // fillText(text,x,y,maxWidth),text画布文本、开始绘制文本的 x 坐标位置、开始绘制文本的 y 坐标位置、可选。允许的最大文本宽度，以像素计
-                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.85) { //85%的几率掉落
-                        drops[i] = 0;
-                    }
+        p {
+          color: #c4c9d1;
+        }
 
-                    drops[i]++;
-                }
-            }
-            setInterval(draw, 20); // 掉落速度
-        </script>
-    </body>
-
-    </html>
-</a>
+        a {
+          color: #8ab4f8;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Quann 的计算机学习博客</h1>
+      <p>记录算法、Linux、后端开发和工程实践中的知识、配置与问题解决方法。</p>
+      <p>
+        页面正在跳转到博客。
+        <a href="https://ltq525.github.io/site/">立即进入博客</a>
+      </p>
+    </main>
+  </body>
+</html>

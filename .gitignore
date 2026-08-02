@@ -5,7 +5,13 @@
 !/.gitignore
 !/readme.md
 !/index.html
+!/mkdocs.yml
+!/robots.txt
+!/requirements.txt
 !overrides
+!script/
+script/*
+!script/seo.py
 
 # /site
 # .vs
